@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>हॉटेल मराठा — १९९७ पासून | छत्रपती संभाजीनगर</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Tiro+Devanagari+Marathi:ital@0;1&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #E8640A;
+    --deep-saffron: #C14E06;
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --cream: #FAF5EC;
+    --dark: #1A1008;
+    --brown: #3D1F0A;
+    --maroon: #6B1A0A;
+    --text: #2C1A0E;
+    --text-light: #7A5C40;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Tiro Devanagari Marathi', serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 4rem;
+    background: rgba(26, 16, 8, 0.93);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+  .nav-logo {
+    font-family: 'Tiro Devanagari Marathi', serif;
+    color: var(--gold);
+    font-size: 1.5rem;
+    text-decoration: none;
+    letter-spacing: 1px;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+  .nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-family: 'Tiro Devanagari Marathi', serif;
+    font-size: 1rem;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--saffron);
+    color: white !important;
+    padding: 0.5rem 1.4rem;
+    font-size: 0.95rem !important;
+    transition: background 0.3s !important;
+    border-radius: 2px;
+  }
+  .nav-cta:hover { background: var(--deep-saffron) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(232,100,10,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 80%, rgba(107,26,10,0.25) 0%, transparent 50%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+    background-size: 30px 30px;
+  }
+  .hero-content {
+    position: relative; text-align: center;
+    animation: fadeInUp 1.2s ease forwards;
+    padding: 0 2rem;
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Tiro Devanagari Marathi', serif;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    padding: 0.4rem 1.5rem;
+    margin-bottom: 2rem;
+    animation: fadeInUp 1s 0.2s both;
+  }
+  .hero h1 {
+    font-family: 'Tiro Devanagari Marathi', serif;
+    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    color: white;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0.3rem;
+    animation: fadeInUp 1s 0.4s both;
+  }
+  .hero h1 span { color: var(--saffron); }
+  .hero-sub {
+    font-family: 'Tiro Devanagari Marathi', serif;
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 1s 0.6s both;
+  }
+  .hero-since {
+    color: var(--text-light);
+    font-size: 1rem;
+    font-family: 'Tiro Devanagari Marathi', serif;
+    animation: fadeInUp 1s 0.7s both;
+    margin-bottom: 2.5rem;
+    letter-spacing: 2px;
+  }
+  .hero-rating {
+    display: flex; align-items: center; justify-content: center; gap: 0.8rem;
+    animation: fadeInUp 1s 0.8s both;
+    margin-bottom: 3rem;
+  }
+  .stars { color: #FFB800; font-size: 1.3rem; letter-spacing: 2px; }
+  .rating-text { color: var(--cream); font-size: 1.05rem; }
+  .rating-text strong { color: var(--gold); font-size: 1.4rem; }
+  .hero-btns {
+    display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeInUp 1s 1s both;
+  }
+  .btn-primary {
+    background: var(--saffron);
+    color: white;
+    padding: 1rem 2.5rem;
+    font-family: 'Tiro Devanagari Marathi', serif;
+    font-size: 1.05rem;
+    border: none; cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--deep-saffron); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 1rem 2.5rem;
+    font-family: 'Tiro Devanagari Marathi', serif;
+    font-size: 1.05rem;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.3s, color 0.3s;
+  }
+  .btn-outline:hover { background: var(--gold); color: var(--dark); }
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    color: var(--text-light);
+    font-size: 0.85rem;
+    font-family: 'Tiro Devanagari Marathi', serif;
+    animation: bounce 2s infinite;
+  }
+  .scroll-hint::after {
+    content: '↓';
+    display: block; text-align: center;
+    margin-top: 0.3rem; font-size: 1rem;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 2rem; }
+  .section-label {
+    font-family: 'Tiro Devanagari Marathi', serif;
+    font-size: 0.95rem;
+    letter-spacing: 3px;
+    color: var(--saffron);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Tiro Devanagari Marathi', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+  }
+  .section-body {
+    font-size: 1.2rem;
+    line-height: 2;
+    color: var(--text-light);
+    max-width: 560px;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    background: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.08);
+  }
+  .about-visual {
+    background: var(--dark);
+    display: flex; align-items: center; justify-content: center;
+    min-height: 500px;
+    position: relative; overflow: hidden;
+  }
+  .about-visual-inner {
+    text-align: center; padding: 3rem;
+    position: relative; z-index: 2;
+  }
+  .year-display {
+    font-size: 8rem; font-weight: 900;
+    color: var(--saffron); opacity: 0.15;
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap; pointer-events: none;
+    font-family: 'Playfair Display', serif;
+  }
+  .since-text {
+    font-family: 'Tiro Devanagari Marathi', serif;
+    color: var(--gold); font-size: 0.95rem; letter-spacing: 4px;
+    display: block; margin-bottom: 1rem;
+  }
+  .about-icon { font-size: 4rem; margin-bottom: 1rem; }
+  .about-tagline {
+    font-family: 'Tiro Devanagari Marathi', serif;
+    color: white; font-size: 1.7rem; line-height: 1.5;
+  }
+  .about-tagline span { color: var(--saffron); }
+  .about-content { padding: 4rem; display: flex; flex-direction: column; justify-content: center; }
+  .features-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem; margin-top: 2.5rem;
+  }
+  .feature-item {
+    padding: 1.2rem;
+    border-left: 3px solid var(--saffron);
+    background: var(--cream);
+  }
+  .feature-item h4 {
+    font-family: 'Tiro Devanagari Marathi', serif;
+    font-size: 1rem; color: var(--saffron); margin-bottom: 0.3rem;
+  }
+  .feature-item p { font-size: 0.95rem; color: var(--text-light); line-height: 1.6; }
+
+  /* ── STRIP ── */
+  .strip {
+    background: var(--saffron);
+    padding: 3rem 4rem;
+    display: flex; justify-content: space-around;
+    align-items: center; flex-wrap: wrap; gap: 2rem;
+  }
+  .strip-item { text-align: center; }
+  .strip-item .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900;
+    color: white; line-height: 1;
+  }
+  .strip-item .label {
+    font-family: 'Tiro Devanagari Marathi', serif;
+    font-size: 1rem; color: rgba(255,255,255,0.85);
+  }
+  .strip-divider { width: 1px; height: 60px; background: rgba(255,255,255,0.3); }
+
+  /* ── MENU ── */
+  .menu-section {
+    background: var(--dark); padding: 6rem 2rem; text-align: center;
+  }
+  .menu-section .section-title { color: white; }
+  .menu-section .section-body { color: rgba(255,255,255,0.5); margin: 0 auto 3rem; text-align: center; }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2px; max-width: 1100px; margin: 0 auto;
+    background: rgba(201,168,76,0.2);
+  }
+  .menu-card {
+    background: #1F140A; padding: 3rem 2rem; text-align: left;
+    transition: background 0.3s; cursor: pointer;
+  }
+  .menu-card:hover { background: #2A1C0F; }
+  .menu-card-icon { font-size: 2.5rem; margin-bottom: 1.2rem; }
+  .menu-card h3 {
+    font-family: 'Tiro Devanagari Marathi', serif;
+    color: var(--gold); font-size: 1.35rem; margin-bottom: 0.8rem;
+  }
+  .menu-card p { color: rgba(255,255,255,0.5); font-size: 1rem; line-height: 1.8; }
+  .menu-card .highlight {
+    display: inline-block; margin-top: 1rem;
+    color: var(--saffron);
+    font-family: 'Tiro Devanagari Marathi', serif;
+    font-size: 0.85rem; letter-spacing: 1px;
+  }
+
+  /* ── REVIEWS ── */
+  .reviews { max-width: 1100px; margin: 0 auto; text-align: center; }
+  .reviews-header { margin-bottom: 3.5rem; }
+  .rating-big {
+    display: inline-flex; align-items: center; gap: 1.5rem;
+    background: var(--dark); color: white;
+    padding: 1.5rem 3rem; margin-bottom: 2rem;
+  }
+  .rating-big .big-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; font-weight: 900; color: var(--gold);
+  }
+  .rating-big .stars { font-size: 1.5rem; }
+  .rating-big .count { color: rgba(255,255,255,0.5); font-size: 1rem; }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem; text-align: left;
+  }
+  .review-card {
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2rem; background: white; position: relative;
+  }
+  .review-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; color: var(--saffron); opacity: 0.15;
+    position: absolute; top: 0.5rem; left: 1rem; line-height: 1;
+  }
+  .review-stars { color: #FFB800; margin-bottom: 0.8rem; }
+  .review-text {
+    font-style: italic; line-height: 1.9;
+    color: var(--text-light); margin-bottom: 1.2rem; font-size: 1.05rem;
+  }
+  .review-author {
+    font-family: 'Tiro Devanagari Marathi', serif;
+    font-size: 0.85rem; color: var(--saffron);
+  }
+  .keywords {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    justify-content: center; margin-top: 2.5rem;
+  }
+  .keyword {
+    background: var(--cream); border: 1px solid var(--gold);
+    color: var(--text); padding: 0.4rem 1rem;
+    font-family: 'Tiro Devanagari Marathi', serif; font-size: 0.9rem;
+  }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--dark);
+    display: grid; grid-template-columns: 1fr 1fr;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .contact-info { padding: 5rem 4rem; }
+  .contact-info .section-title { color: white; }
+  .contact-details { margin-top: 2.5rem; }
+  .contact-item {
+    display: flex; gap: 1.5rem;
+    margin-bottom: 2rem; align-items: flex-start;
+  }
+  .contact-icon {
+    width: 44px; height: 44px;
+    background: var(--saffron);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-item h4 {
+    font-family: 'Tiro Devanagari Marathi', serif;
+    font-size: 0.9rem; color: var(--gold); margin-bottom: 0.3rem;
+  }
+  .contact-item p { color: rgba(255,255,255,0.7); font-size: 1.05rem; line-height: 1.7; }
+  .contact-item a { color: rgba(255,255,255,0.7); text-decoration: none; }
+  .contact-item a:hover { color: var(--saffron); }
+  .contact-map {
+    background: #0D0802;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 400px; position: relative; overflow: hidden;
+  }
+  .map-placeholder { text-align: center; color: rgba(255,255,255,0.4); padding: 2rem; }
+  .map-placeholder .pin { font-size: 3rem; margin-bottom: 1rem; }
+  .map-placeholder h3 {
+    font-family: 'Tiro Devanagari Marathi', serif;
+    color: var(--gold); font-size: 1.3rem; margin-bottom: 0.5rem;
+  }
+  .map-placeholder p { font-size: 1rem; line-height: 1.7; margin-bottom: 1.5rem; }
+  .map-btn {
+    display: inline-block; background: var(--saffron);
+    color: white; padding: 0.8rem 2rem;
+    font-family: 'Tiro Devanagari Marathi', serif;
+    font-size: 0.95rem; text-decoration: none;
+    transition: background 0.3s;
+  }
+  .map-btn:hover { background: var(--deep-saffron); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0D0802; padding: 3rem 4rem;
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 1rem;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .footer-logo {
+    font-family: 'Tiro Devanagari Marathi', serif;
+    color: var(--gold); font-size: 1.2rem;
+  }
+  .footer-text { color: rgba(255,255,255,0.3); font-size: 0.9rem; font-family: 'Tiro Devanagari Marathi', serif; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a {
+    color: rgba(255,255,255,0.4); text-decoration: none;
+    font-family: 'Tiro Devanagari Marathi', serif;
+    font-size: 0.95rem; transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ── ZOMATO ── */
+  .zomato-badge {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 0.6rem 1.5rem; margin-top: 2rem;
+    color: rgba(255,255,255,0.6);
+    font-family: 'Tiro Devanagari Marathi', serif;
+    font-size: 1rem; text-decoration: none;
+    transition: border-color 0.3s;
+  }
+  .zomato-badge:hover { border-color: var(--saffron); color: var(--saffron); }
+  .zomato-badge .dot { width: 8px; height: 8px; background: #E23744; border-radius: 50%; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+  }
+
+  /* ── WRAPPERS ── */
+  .section-wrapper { padding: 6rem 2rem; }
+  .section-wrapper.bg-white { background: white; }
+  .section-wrapper.bg-cream { background: var(--cream); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .about, .contact-section { grid-template-columns: 1fr; }
+    .about-visual { min-height: 280px; }
+    .about-content { padding: 2.5rem; }
+    .contact-info { padding: 3rem 2rem; }
+    .features-grid { grid-template-columns: 1fr; }
+    .strip { padding: 2rem; }
+    .strip-divider { display: none; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- नेव्हिगेशन -->
+<nav>
+  <a href="#" class="nav-logo">हॉटेल मराठा</a>
+  <ul class="nav-links">
+    <li><a href="#about">आमच्याबद्दल</a></li>
+    <li><a href="#menu">जेवण</a></li>
+    <li><a href="#reviews">अभिप्राय</a></li>
+    <li><a href="#contact">संपर्क</a></li>
+    <li><a href="tel:08208396616" class="nav-cta">आत्ता कॉल करा</a></li>
+  </ul>
+</nav>
+
+<!-- हिरो -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">एसी व नॉन-एसी · कौटुंबिक रेस्टॉरंट · स्था. १९९७</div>
+    <h1>हॉटेल <span>मराठा</span></h1>
+    <div class="hero-sub">स्सच्च्या मराठमोळ्या चवीचा वारसा</div>
+    <div class="hero-since">१९९७ पासून · छत्रपती संभाजीनगर</div>
+    <div class="hero-rating">
+      <span class="stars">★★★★½</span>
+      <span class="rating-text"><strong>४.४</strong> &nbsp;·&nbsp; ५० गुगल रिव्ह्यू</span>
+    </div>
+    <div class="hero-btns">
+      <a href="tel:08208396616" class="btn-primary">टेबल बुक करा</a>
+      <a href="#menu" class="btn-outline">मेनू पहा</a>
+    </div>
+  </div>
+  <div class="scroll-hint">खाली स्क्रोल करा</div>
+</section>
+
+<!-- आमच्याबद्दल -->
+<div class="section-wrapper bg-white" id="about">
+<div class="about">
+  <div class="about-visual">
+    <div class="year-display">१९९७</div>
+    <div class="about-visual-inner">
+      <span class="since-text">स्थापना वर्ष</span>
+      <div class="about-icon">🏛️</div>
+      <div class="about-tagline">
+        प्रत्येक घासात<br><span>मराठा</span> परंपरेची चव
+      </div>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="section-label">आमची कहाणी</div>
+    <h2 class="section-title">परंपरेचा आधार,<br>चवीची उंची</h2>
+    <p class="section-body">
+      हॉटेल मराठा १९९७ पासून महाराष्ट्राच्या खाद्यसंस्कृतीची अस्सल चव देत आहे.
+      छत्रपती संभाजीनगरच्या CIDCO कॅनॉट परिसरात वसलेले आमचे हॉटेल जवळपास तीन
+      दशकांपासून शुद्ध मराठमोळ्या पदार्थांची कला जपत आहे — उत्तम साहित्य आणि
+      पिढ्यानपिढ्या चालत आलेल्या पाककृतींसह.
+    </p>
+    <div class="features-grid">
+      <div class="feature-item">
+        <h4>एसी व नॉन-एसी</h4>
+        <p>प्रत्येकाच्या पसंतीनुसार आरामदायी जेवणाची सोय</p>
+      </div>
+      <div class="feature-item">
+        <h4>कौटुंबिक वातावरण</h4>
+        <p>प्रत्येक प्रसंगासाठी उबदार जागा</p>
+      </div>
+      <div class="feature-item">
+        <h4>ऑनलाइन ऑर्डर</h4>
+        <p>झोमॅटोवरून सहज ऑर्डर करा</p>
+      </div>
+      <div class="feature-item">
+        <h4>टेबल आरक्षण</h4>
+        <p>आधीच टेबल बुक करण्याची सुविधा</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- आकडेवारी पट्टी -->
+<div class="strip">
+  <div class="strip-item">
+    <div class="num">२७+</div>
+    <div class="label">वर्षांचा अनुभव</div>
+  </div>
+  <div class="strip-divider"></div>
+  <div class="strip-item">
+    <div class="num">४.४</div>
+    <div class="label">गुगल रेटिंग</div>
+  </div>
+  <div class="strip-divider"></div>
+  <div class="strip-item">
+    <div class="num">५०+</div>
+    <div class="label">समाधानी ग्राहक</div>
+  </div>
+  <div class="strip-divider"></div>
+  <div class="strip-item">
+    <div class="num">१००%</div>
+    <div class="label">अस्सल मराठी चव</div>
+  </div>
+</div>
+
+<!-- मेनू -->
+<section class="menu-section" id="menu">
+  <div class="section-label" style="color:var(--gold);">आमचे खास पदार्थ</div>
+  <h2 class="section-title" style="color:white;">एकदा खाल्ली की<br>विसरणार नाही अशी चव</h2>
+  <p class="section-body" style="color:rgba(255,255,255,0.5);margin:0 auto 3rem;">
+    आमचे स्वयंपाकघर मराठवाड्याच्या जोरदार, मातीशी जुळलेल्या चवी एकत्र आणते —
+    मंद आचेवर शिजवलेले, मसालेदार आणि तृप्त करणारे पदार्थ.
+  </p>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-card-icon">🍖</div>
+      <h3>मटण वरदी</h3>
+      <p>आमचा खास मंद आचेवर शिजवलेला मटण पदार्थ — मराठवाड्याचे तीव्र मसाले,
+      कोमल मांस, १९९७ पासून ग्राहकांना परत आणण्याची ताकद ठेवणारी रेसिपी.</p>
+      <span class="highlight">★ नक्की खा</span>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-icon">🍗</div>
+      <h3>नॉन-व्हेज स्पेशल</h3>
+      <p>चवदार चिकन ग्रेव्हीपासून ते रसदार कबाबपर्यंत — महाराष्ट्राच्या
+      समृद्ध खाद्यपरंपरेचा प्रत्येक पदार्थ उत्सव.</p>
+      <span class="highlight">★ लोकप्रिय</span>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-icon">🥘</div>
+      <h3>शाकाहारी पदार्थ</h3>
+      <p>पारंपारिक महाराष्ट्रीय करी, भाकरी आणि मोसमी पदार्थांसह
+      विचारपूर्वक तयार केलेला शाकाहारी आहार.</p>
+      <span class="highlight">★ कुटुंबाची आवड</span>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-icon">🍱</div>
+      <h3>थाळी व कॉम्बो</h3>
+      <p>आमच्या स्वयंपाकघरातील सर्वोत्तम एकाच थाळीत — एका जागी
+      संपूर्ण महाराष्ट्रीय जेवणाचा आनंद.</p>
+      <span class="highlight">★ पैशांचे मूल्य</span>
+    </div>
+  </div>
+  <a href="https://zomato.com" target="_blank" class="zomato-badge">
+    <span class="dot"></span>
+    झोमॅटोवर ऑर्डर करा
+  </a>
+</section>
+
+<!-- अभिप्राय -->
+<div class="section-wrapper bg-cream" id="reviews">
+<div class="reviews">
+  <div class="reviews-header">
+    <div class="section-label">ग्राहक काय म्हणतात</div>
+    <h2 class="section-title">स्थानिकांचे लाडके,<br>सर्वांच्या स्मरणात राहणारे</h2>
+    <div class="rating-big">
+      <div class="big-num">४.४</div>
+      <div>
+        <div class="stars">★★★★½</div>
+        <div class="count">५० गुगल रिव्ह्यूवर आधारित</div>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        अप्रतिम जेवण — इथला खास मटण वरदी नक्की खा. चव अविस्मरणीय आहे
+        आणि मसाले अगदी योग्य प्रमाणात. खरोखरच मराठमोळा अनुभव!
+      </p>
+      <div class="review-author">— गुगल रिव्ह्यू</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        इथले जेवणाचे दर्जा उत्कृष्ट आहे. सर्व काही ताजे शिजवले जाते आणि
+        चव अस्सल आहे. संभाजीनगरमध्ये कुटुंबासह जेवणासाठी परफेक्ट जागा.
+      </p>
+      <div class="review-author">— गुगल रिव्ह्यू</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★½</div>
+      <p class="review-text">
+        चव उत्तम आणि शेफ एक्सपर्ट. मटणचे पदार्थ विशेष असतात.
+        वर्षांपासून येतो आहे आणि दर्जा कधीच कमी झालेला नाही. नक्की जा!
+      </p>
+      <div class="review-author">— गुगल रिव्ह्यू</div>
+    </div>
+  </div>
+  <div class="keywords">
+    <span class="keyword">चव ★</span>
+    <span class="keyword">जेवणाचा दर्जा ★</span>
+    <span class="keyword">मटण स्पेशल ★</span>
+    <span class="keyword">अस्सल मराठी ★</span>
+    <span class="keyword">कौटुंबिक जेवण ★</span>
+  </div>
+</div>
+</div>
+
+<!-- संपर्क -->
+<div class="section-wrapper" style="padding:0;background:var(--dark)" id="contact">
+<div class="contact-section">
+  <div class="contact-info">
+    <div class="section-label">आम्हाला भेट द्या</div>
+    <h2 class="section-title" style="color:white;">संभाजीनगरमध्ये<br>आमचा पत्ता</h2>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h4>पत्ता</h4>
+          <p>शॉप नं. १, मेघ मल्हार अपार्टमेंट,<br>
+          प्लॉट नं. ६, CIDCO कॅनॉट, M.G.M.,<br>
+          छत्रपती संभाजीनगर, महाराष्ट्र ४३१००३</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <h4>दूरध्वनी</h4>
+          <p><a href="tel:08208396616">०८२०८३ ९६६१६</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🛵</div>
+        <div>
+          <h4>ऑनलाइन ऑर्डर</h4>
+          <p><a href="https://zomato.com" target="_blank">झोमॅटोवर उपलब्ध</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <h4>आरक्षण</h4>
+          <p>फोन करा किंवा गुगल मॅप्सद्वारे बुक करा</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-map">
+    <div class="map-placeholder">
+      <div class="pin">📍</div>
+      <h3>हॉटेल मराठा</h3>
+      <p>CIDCO कॅनॉट, MGM<br>छत्रपती संभाजीनगर<br>महाराष्ट्र ४३१००३</p>
+      <a href="https://maps.app.goo.gl/wJeiLN1jwYbzWdcP7" target="_blank" class="map-btn">
+        गुगल मॅप्सवर उघडा
+      </a>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- फूटर -->
+<footer>
+  <div class="footer-logo">हॉटेल मराठा · छत्रपती संभाजीनगर</div>
+  <div class="footer-text">© २०२६ हॉटेल मराठा. सर्व हक्क राखीव.</div>
+  <div class="footer-links">
+    <a href="tel:08208396616">कॉल करा</a>
+    <a href="https://maps.app.goo.gl/wJeiLN1jwYbzWdcP7" target="_blank">दिशानिर्देश</a>
+    <a href="https://zomato.com" target="_blank">झोमॅटो</a>
+  </div>
+</footer>
+
+</body>
+</html>
